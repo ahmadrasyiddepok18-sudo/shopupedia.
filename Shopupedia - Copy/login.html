@@ -1,0 +1,311 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3eb" />
+    <meta
+      name="description"
+      content="Masuk ke akun Shopupedia Studio untuk mengelola pesanan dan kebutuhan desain usahamu."
+    />
+    <title>Masuk Akun - Shopupedia</title>
+    <link rel="stylesheet" href="css/style.css?v=20261008-cart-hover-2" />
+  </head>
+  <body class="login-page">
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand" aria-label="Shopupedia, beranda">
+          <span class="brand-copy"
+            >Shopupedia.<small><em>Temukan. Pilih. Percaya</em></small></span
+          >
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk & Jasa</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions"></div>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <section class="login-story" aria-labelledby="login-story-title">
+        <img
+          class="login-story-image"
+          src="assets/images/branding-kit.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="login-story-overlay"></div>
+        <div class="login-story-content">
+          <h1 id="login-story-title">
+            Ide kecil,<br /><em>tampilan</em> yang<br />lebih berarti.
+          </h1>
+          <p class="login-story-description">
+            Tempat semua kebutuhan visual usahamu mulai tumbuh dengan lebih
+            percaya diri.
+          </p>
+          <div class="login-story-note">
+            <span class="login-story-mark" aria-hidden="true">S</span>
+            <span
+              ><strong>Dibuat untuk usaha yang terus berkembang.</strong
+              ><small>Template praktis · Jasa desain personal</small></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="login-panel" aria-labelledby="login-title">
+        <div class="login-card">
+          <p class="eyebrow">Area akun</p>
+          <h2 id="login-title">Masuk ke Shopupedia.</h2>
+          <p class="login-intro">
+            Masuk untuk melanjutkan perjalanan brand-mu.
+          </p>
+
+          <form id="form-login" novalidate>
+            <div class="form-group input-with-icon">
+              <label for="login-username">Username</label>
+              <div class="input-field">
+                <span class="input-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12z"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4.5 20.5c0-3.85 3.65-6 7.5-6s7.5 2.15 7.5 6"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="login-username"
+                  name="username"
+                  class="form-control"
+                  required
+                  autocomplete="username"
+                  placeholder="Masukkan username"
+                />
+              </div>
+            </div>
+            <div class="form-group login-password-group input-with-icon">
+              <label for="login-password"
+                >Password
+                <a href="#" class="forgot-link">Lupa password?</a></label
+              >
+              <div class="login-password-field">
+                <span class="input-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="3"
+                      y="11"
+                      width="18"
+                      height="10"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M7 11V8a5 5 0 0110 0v3"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  class="form-control"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Masukkan password"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  aria-label="Tampilkan password"
+                  aria-pressed="false"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="2.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p
+              id="login-error"
+              class="login-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></p>
+            <button type="submit" class="btn btn-primary login-submit">
+              Masuk ke akun
+            </button>
+          </form>
+
+          <div class="demo-accounts">
+            <div class="demo-heading">
+              <span class="demo-heading-mark" aria-hidden="true">i</span>
+              <span
+                ><strong>Hanya ingin mencoba?</strong
+                ><small>Pilih akun demo untuk mengisi akses.</small></span
+              >
+            </div>
+            <div class="demo-account-list">
+              <button
+                type="button"
+                class="demo-account"
+                data-demo-user="admin"
+                data-demo-password="admin123"
+                aria-pressed="false"
+              >
+                <span class="demo-account-icon" aria-hidden="true">A</span>
+                <span
+                  ><strong>Admin</strong
+                  ><small>Dashboard pengelolaan</small></span
+                >
+              </button>
+              <button
+                type="button"
+                class="demo-account"
+                data-demo-user="customer"
+                data-demo-password="customer123"
+                aria-pressed="false"
+              >
+                <span class="demo-account-icon" aria-hidden="true">C</span>
+                <span
+                  ><strong>Customer</strong
+                  ><small>Belanja dan pesan desain</small></span
+                >
+              </button>
+            </div>
+            <p class="demo-disclaimer">
+              Akun demo untuk pratinjau fitur saja. Hindari memasukkan data
+              pribadi.
+            </p>
+          </div>
+        </div>
+        <p class="login-back-link">
+          Belum ingin masuk?
+          <a href="produk.html">Jelajahi katalog</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="login-footer">
+      <a href="index.html">Shopupedia.</a>
+      <small>&copy; 2026 Shopupedia</small>
+    </footer>
+
+    <script src="js/app.js?v=20261008-cart-hover-1"></script>
+    <script>
+      const loginForm = document.getElementById("form-login");
+      const usernameInput = document.getElementById("login-username");
+      const passwordInput = document.getElementById("login-password");
+      const loginError = document.getElementById("login-error");
+      const demoAccounts = document.querySelectorAll(".demo-account");
+
+      function clearLoginError() {
+        loginError.hidden = true;
+        loginError.textContent = "";
+      }
+
+      demoAccounts.forEach((button) => {
+        button.addEventListener("click", () => {
+          usernameInput.value = button.dataset.demoUser;
+          passwordInput.value = button.dataset.demoPassword;
+          demoAccounts.forEach((account) =>
+            account.setAttribute("aria-pressed", String(account === button)),
+          );
+          clearLoginError();
+          usernameInput.focus();
+        });
+      });
+
+      document
+        .querySelector(".password-toggle")
+        .addEventListener("click", (event) => {
+          const button = event.currentTarget;
+          const isVisible = passwordInput.type === "text";
+          passwordInput.type = isVisible ? "password" : "text";
+          button.setAttribute("aria-pressed", String(!isVisible));
+          button.setAttribute(
+            "aria-label",
+            isVisible ? "Tampilkan password" : "Sembunyikan password",
+          );
+          passwordInput.focus();
+        });
+
+      loginForm.addEventListener("input", clearLoginError);
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!username || !password) {
+          loginError.textContent =
+            "Isi username dan password untuk melanjutkan.";
+          loginError.hidden = false;
+          (!username ? usernameInput : passwordInput).focus();
+          return;
+        }
+
+        if (username === "admin" && password === "admin123") {
+          localStorage.setItem(
+            "pixel_user",
+            JSON.stringify({ username: "admin", role: "admin" }),
+          );
+          window.location.href = "dashboard.html";
+        } else if (username === "customer" && password === "customer123") {
+          localStorage.setItem(
+            "pixel_user",
+            JSON.stringify({ username: "customer", role: "customer" }),
+          );
+          window.location.href = "produk.html";
+        } else {
+          loginError.textContent =
+            "Username atau password belum cocok. Coba cek kembali atau pilih akun demo.";
+          loginError.hidden = false;
+          passwordInput.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="id" class="admin-scroll">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3eb" />
+    <title>Dashboard Admin - Shopupedia</title>
+    <link rel="stylesheet" href="css/style.css?v=20261008-cart-hover-2" />
+    <link
+      rel="stylesheet"
+      href="css/dashboard.css?v=20261008-dashboard-refresh-2"
+    />
+  </head>
+  <body class="admin-page">
+    <!-- 1. App shell: sticky topbar, search, website shortcut, theme and admin menu. -->
+    <header class="navbar admin-navbar">
+      <div class="nav-container">
+        <a
+          href="dashboard.html"
+          class="brand"
+          aria-label="Shopupedia, dashboard admin"
+        >
+          <span class="brand-copy"
+            >Shopupedia.<small><em>Temukan. Pilih. Percaya</em></small></span
+          >
+        </a>
+        <div class="admin-header-note">
+          <span>Ruang kerja admin</span>
+          <span aria-hidden="true">/</span>
+          <strong id="admin-view-title">Ringkasan</strong>
+        </div>
+        <button
+          type="button"
+          class="admin-menu-toggle"
+          aria-label="Buka navigasi dashboard"
+          aria-expanded="false"
+          aria-controls="admin-sidebar"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <label class="admin-global-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7" />
+            <path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input id="admin-global-search" type="search" placeholder="Cari data..." aria-label="Cari di tabel dashboard" />
+          <kbd>/</kbd>
+        </label>
+        <div class="nav-actions">
+          <a
+            href="keranjang.html"
+            class="btn btn-outline btn-sm cart-link"
+            aria-label="Keranjang, 0 item"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H6"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="9.5" cy="19" r="1" fill="currentColor" />
+              <circle cx="17" cy="19" r="1" fill="currentColor" />
+            </svg>
+            <span class="cart-link-label">KERANJANG</span
+            ><span id="cart-badge" class="cart-badge">0</span>
+          </a>
+          <a href="index.html" class="btn btn-sm admin-website-link"
+            >Lihat website</a
+          >
+          <details class="admin-user-menu">
+            <summary aria-label="Menu admin">
+              <span class="admin-avatar" aria-hidden="true">A</span>
+              <span class="admin-user-name">Admin</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="admin-user-dropdown">
+              <span class="admin-user-caption">Ruang kerja Shopupedia</span>
+              <button onclick="logout()" class="btn btn-sm admin-logout-button">
+                Logout
+              </button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-shell">
+      <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navigasi dashboard">
+        <p class="admin-sidebar-label">MENU UTAMA</p>
+        <!-- 1. Each menu item routes to a single dashboard view. -->
+        <nav class="admin-nav">
+          <a href="#ringkasan" class="active" aria-current="location">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <rect
+                x="3.5"
+                y="3.5"
+                width="7"
+                height="7"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <rect
+                x="13.5"
+                y="3.5"
+                width="7"
+                height="7"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <rect
+                x="3.5"
+                y="13.5"
+                width="7"
+                height="7"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <rect
+                x="13.5"
+                y="13.5"
+                width="7"
+                height="7"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+            </svg>
+            Ringkasan
+          </a>
+          <a href="#verifikasi">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 5.5h14v15H5zM8 3.5v4M16 3.5v4M8 11h8M8 15h5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Transaksi
+          </a>
+          <a href="#pengeluaran">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 7.5h16v12H4zM7 7.5V5h10v2.5M8 12h8M8 15.5h5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Pengeluaran
+          </a>
+          <a href="#katalog">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Katalog
+          </a>
+          <a href="#voucher">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="m20 13-7 7-10-10V3h7l10 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <circle cx="7.5" cy="7.5" r="1" fill="currentColor"/>
+            </svg>
+            Voucher
+          </a>
+          <a href="#laporan">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 19.5h16M6.5 16V11M12 16V5M17.5 16V8"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            Laporan
+          </a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <!-- 3–4. KPI icons and the chart legend are presentational; JS target IDs stay unchanged. -->
+        <section
+          id="ringkasan"
+          data-admin-view="ringkasan"
+          class="admin-overview"
+          aria-labelledby="dashboard-title"
+        >
+          <div>
+            <p class="admin-eyebrow">RINGKASAN BISNIS</p>
+            <h1 id="dashboard-title">Dashboard Manajemen &amp; Keuangan</h1>
+            <p class="admin-lede">
+              Pantau transaksi, arus kas, dan katalog bisnismu dari satu tempat.
+            </p>
+          </div>
+        </section>
+
+        <section
+          data-admin-view="ringkasan"
+          class="stats-grid admin-stats"
+          aria-label="Ringkasan keuangan dan aktivitas"
+        >
+          <article class="stat-card admin-stat-card stat-revenue">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m4-14c-.7-1.3-2-2-4-2-2.3 0-4 1.1-4 3 0 4 8 2.1 8 6 0 1.9-1.7 3-4 3-2 0-3.7-.8-4.5-2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span class="stat-label">Total Pendapatan</span>
+            </div>
+            <div id="stat-pendapatan" class="stat-val">Rp 0</div>
+            <p class="admin-stat-caption">Dari transaksi berhasil</p>
+          </article>
+          <article class="stat-card admin-stat-card stat-expense">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v15m-6-6 6 6 6-6M5 20h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="stat-label">Total Pengeluaran</span>
+            </div>
+            <div id="stat-pengeluaran" class="stat-val">Rp 0</div>
+            <p class="admin-stat-caption">Biaya operasional tercatat</p>
+          </article>
+          <article class="stat-card admin-stat-card stat-profit">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6m-4 0h4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="stat-label">Keuntungan Bersih</span>
+            </div>
+            <div id="stat-laba" class="stat-val">Rp 0</div>
+            <p class="admin-stat-caption">Pendapatan dikurangi pengeluaran</p>
+          </article>
+          <article class="stat-card admin-stat-card stat-transactions">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6m-6 3.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="stat-label">Total Transaksi</span>
+            </div>
+            <div id="stat-total-trx" class="stat-val">0</div>
+            <p class="admin-stat-caption">Seluruh pesanan masuk</p>
+          </article>
+          <article class="stat-card admin-stat-card stat-products">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.7 8-4.7M12 12.2V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span class="stat-label">Produk Digital</span>
+            </div>
+            <div id="stat-total-produk" class="stat-val">0</div>
+            <p class="admin-stat-caption">Item aktif di katalog</p>
+          </article>
+          <article class="stat-card admin-stat-card stat-services">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m14.5 6.5 3 3M4 20l4.2-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="stat-label">Jasa Desain</span>
+            </div>
+            <div id="stat-total-jasa" class="stat-val">0</div>
+            <p class="admin-stat-caption">Layanan tersedia</p>
+          </article>
+        </section>
+
+        <section
+          data-admin-view="ringkasan"
+          class="admin-panel admin-chart-panel"
+          aria-labelledby="chart-title"
+        >
+          <div class="admin-panel-heading">
+            <div>
+              <p class="admin-eyebrow">KEUANGAN</p>
+              <h2 id="chart-title">Ringkasan arus kas</h2>
+              <p class="admin-panel-description">
+                Perbandingan pendapatan dengan pengeluaran yang tercatat.
+              </p>
+            </div>
+            <span class="admin-period-label">Keseluruhan</span>
+          </div>
+          <div id="grafik-keuangan-container" class="admin-chart">
+            <!-- Render otomatis via js/dashboard.js -->
+          </div>
+          <div class="admin-chart-legend" aria-label="Legenda grafik arus kas">
+            <span><i class="admin-chart-legend-income" aria-hidden="true"></i>Pendapatan</span>
+            <span><i class="admin-chart-legend-expense" aria-hidden="true"></i>Pengeluaran</span>
+          </div>
+        </section>
+
+        <section
+          id="verifikasi"
+          data-admin-view="verifikasi"
+          class="admin-panel admin-section"
+          aria-labelledby="verification-title"
+        >
+          <div class="admin-panel-heading">
+            <div>
+              <p class="admin-eyebrow">PESANAN</p>
+              <h2 id="verification-title">Verifikasi pembayaran</h2>
+              <p class="admin-panel-description">
+                Periksa transaksi dan perbarui status pesanan.
+              </p>
+              <p
+                id="admin-transaction-sync"
+                class="admin-live-sync"
+                role="status"
+                aria-live="polite"
+              >
+                <span class="admin-live-sync-dot" aria-hidden="true"></span>
+                Live · tab pada alamat yang sama
+              </p>
+            </div>
+            <span id="admin-pending-count" class="admin-pending-count"
+              >0 menunggu</span
+            >
+          </div>
+          <div class="table-wrapper admin-table-wrapper">
+            <div class="admin-table-toolbar">
+              <label class="admin-table-search">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="search" data-table-search placeholder="Cari transaksi..." aria-label="Cari transaksi" />
+              </label>
+              <span class="admin-table-hint">Perbarui status langsung dari tabel</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Transaksi</th>
+                  <th>Pelanggan</th>
+                  <th>Metode</th>
+                  <th>Total</th>
+                  <th>Status Saat Ini</th>
+                  <th>Ubah Status</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-verifikasi-body">
+                <!-- Render otomatis via js/dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          id="pengeluaran"
+          data-admin-view="pengeluaran"
+          class="admin-section"
+          aria-labelledby="expenses-title"
+        >
+          <div class="admin-panel-heading admin-section-heading">
+            <div>
+              <p class="admin-eyebrow">OPERASIONAL</p>
+              <h2 id="expenses-title">Catatan pengeluaran</h2>
+              <p class="admin-panel-description">
+                Kelola biaya operasional dan pantau riwayatnya.
+              </p>
+            </div>
+            <a href="#form-tambah-pengeluaran" class="btn btn-primary admin-section-action">Catat pengeluaran</a>
+          </div>
+          <div class="admin-expense-layout">
+            <div class="admin-panel admin-form-panel">
+              <div class="admin-subpanel-heading">
+                <div>
+                  <h3>Catat pengeluaran</h3>
+                  <p>Masukkan detail biaya operasional.</p>
+                </div>
+              </div>
+              <form id="form-tambah-pengeluaran">
+                <div class="form-group">
+                  <label for="exp-nama"
+                    >Nama Pengeluaran <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="exp-nama"
+                    class="form-control"
+                    required
+                    placeholder="Contoh: Langganan Software"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="exp-kategori">Kategori</label>
+                  <select id="exp-kategori" class="form-control">
+                    <option value="Software">Software</option>
+                    <option value="Iklan">Iklan / Ads</option>
+                    <option value="Internet">Internet</option>
+                    <option value="Operasional">Operasional</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="admin-form-row">
+                  <div class="form-group">
+                    <label for="exp-nominal"
+                      >Nominal (Rp) <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="number"
+                      id="exp-nominal"
+                      class="form-control"
+                      required
+                      min="1000"
+                      placeholder="100000"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="exp-tanggal"
+                      >Tanggal <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="date"
+                      id="exp-tanggal"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="exp-keterangan">Keterangan</label>
+                  <input
+                    type="text"
+                    id="exp-keterangan"
+                    class="form-control"
+                    placeholder="Opsional"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-danger admin-submit-button"
+                >
+                  Simpan pengeluaran
+                </button>
+              </form>
+            </div>
+            <div class="admin-panel admin-table-panel">
+              <div class="admin-subpanel-heading">
+                <div>
+                  <h3>Riwayat pengeluaran</h3>
+                  <p>Catatan terbaru ditampilkan lebih dulu.</p>
+                </div>
+              </div>
+              <div class="table-wrapper admin-table-wrapper">
+                <div class="admin-table-toolbar">
+                  <label class="admin-table-search">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    <input type="search" data-table-search placeholder="Cari pengeluaran..." aria-label="Cari pengeluaran" />
+                  </label>
+                  <span class="admin-table-hint">Catatan terbaru ditampilkan lebih dulu</span>
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Nama</th>
+                      <th>Kategori</th>
+                      <th>Nominal</th>
+                      <th>Tanggal</th>
+                      <th>Ket</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabel-pengeluaran-body">
+                    <!-- Render otomatis via js/dashboard.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="katalog"
+          data-admin-view="katalog"
+          class="admin-section"
+          aria-labelledby="catalog-title"
+        >
+          <div class="admin-panel-heading admin-section-heading">
+            <div>
+              <p class="admin-eyebrow">KATALOG</p>
+              <h2 id="catalog-title">Kelola produk &amp; jasa</h2>
+              <p class="admin-panel-description">
+                Tambahkan item baru agar tampil di katalog Shopupedia.
+              </p>
+            </div>
+            <a href="#form-tambah-item" class="btn btn-primary admin-section-action">Tambah produk</a>
+          </div>
+          <div class="admin-panel admin-form-panel">
+            <div class="admin-subpanel-heading">
+              <div>
+                <h3 id="catalog-form-title">Informasi item baru</h3>
+                <p>Lengkapi detail produk digital atau jasa desain.</p>
+              </div>
+            </div>
+            <form id="form-tambah-item">
+              <input type="hidden" id="item-edit-id" />
+              <div class="admin-catalog-fields">
+                <div class="form-group">
+                  <label for="item-tipe">Tipe Item</label>
+                  <select id="item-tipe" class="form-control">
+                    <option value="produk">Produk Digital</option>
+                    <option value="jasa">Jasa Desain</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="item-nama"
+                    >Nama Item <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="item-nama"
+                    class="form-control"
+                    required
+                    placeholder="Nama item"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="item-kategori"
+                    >Kategori <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="item-kategori"
+                    class="form-control"
+                    required
+                    placeholder="Template / Jasa"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="item-harga"
+                    >Harga (Rp) <span aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="number"
+                    id="item-harga"
+                    class="form-control"
+                    required
+                    min="1000"
+                    placeholder="50000"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="item-estimasi">Estimasi Pengerjaan</label>
+                  <input
+                    type="text"
+                    id="item-estimasi"
+                    class="form-control"
+                    placeholder="Khusus jasa, contoh: 2-3 Hari"
+                  />
+                </div>
+                <div class="admin-image-field">
+                  <label for="item-gambar">Foto produk atau jasa</label>
+                  <div
+                    id="item-image-dropzone"
+                    class="admin-image-dropzone"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Pilih foto dari file, URL, atau tempel gambar"
+                  >
+                    <div class="admin-image-preview" id="item-image-preview">
+                      <span id="item-image-placeholder"
+                        >Pratinjau foto akan muncul di sini</span
+                      >
+                      <img
+                        id="item-image-preview-img"
+                        alt="Pratinjau foto katalog"
+                        hidden
+                      />
+                    </div>
+                    <div class="admin-image-controls">
+                      <input
+                        type="url"
+                        id="item-gambar"
+                        class="form-control"
+                        placeholder="Tempel URL foto (opsional)"
+                        aria-label="URL foto produk atau jasa"
+                      />
+                      <label
+                        class="btn btn-outline admin-image-upload"
+                        for="item-gambar-file"
+                        >Pilih foto</label
+                      >
+                      <input
+                        type="file"
+                        id="item-gambar-file"
+                        accept="image/*"
+                        hidden
+                      />
+                    </div>
+                    <p class="admin-image-hint">
+                      Pilih file, tempel URL, atau salin gambar lalu tempel di
+                      area ini. Foto disimpan bersama katalog di browser.
+                    </p>
+                  </div>
+                  <p
+                    id="item-image-feedback"
+                    class="admin-image-feedback"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="item-deskripsi"
+                  >Deskripsi Item <span aria-hidden="true">*</span></label
+                >
+                <textarea
+                  id="item-deskripsi"
+                  class="form-control"
+                  rows="3"
+                  required
+                  placeholder="Deskripsi produk atau spesifikasi jasa"
+                ></textarea>
+              </div>
+              <div class="admin-form-footer">
+                <p>
+                  Foto bersifat opsional. Jika tidak diisi, foto bawaan akan
+                  digunakan.
+                </p>
+                <div class="admin-form-actions">
+                  <button
+                    type="button"
+                    id="cancel-edit-item"
+                    class="btn btn-outline"
+                    hidden
+                  >
+                    Batal edit
+                  </button>
+                  <button
+                    type="submit"
+                    id="save-catalog-item"
+                    class="btn btn-primary"
+                  >
+                    Tambahkan ke katalog
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="admin-panel admin-catalog-panel">
+            <div class="admin-subpanel-heading">
+              <div>
+                <h3>Produk &amp; jasa aktif</h3>
+                <p>Edit detail item atau hapus item yang tidak lagi dijual.</p>
+              </div>
+            </div>
+            <div class="table-wrapper admin-table-wrapper">
+              <div class="admin-table-toolbar">
+                <label class="admin-table-search">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input type="search" data-table-search placeholder="Cari produk atau jasa..." aria-label="Cari produk atau jasa" />
+                </label>
+                <span class="admin-table-hint">Katalog aktif</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Tipe</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabel-katalog-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="voucher"
+          data-admin-view="voucher"
+          class="admin-section"
+          aria-labelledby="voucher-title"
+        >
+          <div class="admin-panel-heading admin-section-heading">
+            <div>
+              <p class="admin-eyebrow">PROMOSI</p>
+              <h2 id="voucher-title">Kelola voucher &amp; promo</h2>
+              <p class="admin-panel-description">
+                Atur kode diskon yang bisa dipakai customer saat checkout.
+              </p>
+            </div>
+            <a href="#form-voucher" class="btn btn-primary admin-section-action">Tambah voucher</a>
+          </div>
+          <div class="admin-panel admin-form-panel">
+            <div class="admin-subpanel-heading">
+              <div>
+                <h3 id="voucher-form-title">Tambah voucher baru</h3>
+                <p>Diskon otomatis tampil di halaman checkout customer.</p>
+              </div>
+            </div>
+            <form id="form-voucher">
+              <input type="hidden" id="voucher-edit-id" />
+              <div class="admin-catalog-fields">
+                <div class="form-group">
+                  <label for="voucher-kode">Kode voucher</label>
+                  <input type="text" id="voucher-kode" class="form-control" required maxlength="20" placeholder="WELCOME10" />
+                </div>
+                <div class="form-group">
+                  <label for="voucher-nama">Nama promo</label>
+                  <input type="text" id="voucher-nama" class="form-control" placeholder="Selamat datang" />
+                </div>
+                <div class="form-group">
+                  <label for="voucher-jenis">Jenis diskon</label>
+                  <select id="voucher-jenis" class="form-control">
+                    <option value="percent">Persen (%)</option>
+                    <option value="nominal">Nominal (Rp)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="voucher-nilai">Nilai diskon</label>
+                  <div class="admin-number-field">
+                    <input type="number" id="voucher-nilai" class="form-control" min="1" required placeholder="10" />
+                    <span class="admin-input-unit" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="voucher-min-order">Minimal belanja</label>
+                  <input type="number" id="voucher-min-order" class="form-control" min="0" placeholder="50000" />
+                </div>
+                <div class="form-group">
+                  <label for="voucher-keterangan">Keterangan</label>
+                  <input type="text" id="voucher-keterangan" class="form-control" placeholder="Diskon khusus pelanggan baru" />
+                </div>
+                <div class="form-group">
+                  <label for="voucher-aktif">Status</label>
+                  <select id="voucher-aktif" class="form-control">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-form-footer">
+                <p>Voucher aktif otomatis tersedia di checkout customer.</p>
+                <div class="admin-form-actions">
+                  <button type="button" id="cancel-edit-voucher" class="btn btn-outline" hidden>Batal edit</button>
+                  <button type="submit" id="save-voucher" class="btn btn-primary">Simpan voucher</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="admin-panel admin-catalog-panel">
+            <div class="admin-subpanel-heading">
+              <div>
+                <h3>Daftar voucher</h3>
+                <p>Kelola promo yang berlaku untuk pelanggan.</p>
+              </div>
+            </div>
+            <div class="table-wrapper admin-table-wrapper">
+              <div class="admin-table-toolbar">
+                <label class="admin-table-search">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input type="search" data-table-search placeholder="Cari kode voucher..." aria-label="Cari voucher" />
+                </label>
+                <span class="admin-table-hint">Voucher aktif muncul di checkout</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Diskon</th>
+                    <th>Min order</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabel-voucher-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="laporan"
+          data-admin-view="laporan"
+          class="admin-panel admin-section"
+          aria-labelledby="report-title"
+        >
+          <div class="admin-panel-heading admin-report-heading">
+            <div>
+              <p class="admin-eyebrow">ANALISIS</p>
+              <h2 id="report-title">Laporan penjualan</h2>
+              <p class="admin-panel-description">
+                Riwayat transaksi dan status pesanan pelanggan.
+              </p>
+            </div>
+            <div class="admin-report-controls">
+              <div class="admin-report-filter">
+                <label for="filter-laporan-periode">Periode laporan</label>
+                <select id="filter-laporan-periode" class="form-control">
+                  <option value="semua">Semua waktu</option>
+                  <option value="30hari">30 hari terakhir</option>
+                  <option value="rentang">Rentang tanggal</option>
+                </select>
+              </div>
+              <div
+                id="filter-laporan-rentang"
+                class="admin-report-date-range"
+                hidden
+              >
+                <div class="admin-report-filter">
+                  <label for="filter-laporan-mulai">Dari tanggal</label>
+                  <input
+                    type="date"
+                    id="filter-laporan-mulai"
+                    class="form-control"
+                  />
+                </div>
+                <div class="admin-report-filter">
+                  <label for="filter-laporan-sampai">Sampai tanggal</label>
+                  <input
+                    type="date"
+                    id="filter-laporan-sampai"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+              <div class="admin-report-filter">
+                <label for="filter-laporan-status">Filter status</label>
+                <select id="filter-laporan-status" class="form-control">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Pembayaran Berhasil">
+                    Pembayaran Berhasil
+                  </option>
+                  <option value="Menunggu Pembayaran">
+                    Menunggu Pembayaran
+                  </option>
+                  <option value="Menunggu Verifikasi">
+                    Menunggu Verifikasi
+                  </option>
+                  <option value="Pesanan Diproses">Pesanan Diproses</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                id="cetak-laporan"
+                class="btn btn-primary admin-print-button"
+              >
+                Cetak / Simpan PDF
+              </button>
+            </div>
+          </div>
+          <p
+            id="laporan-periode-ringkas"
+            class="admin-report-meta"
+            aria-live="polite"
+          ></p>
+          <p
+            id="laporan-rentang-error"
+            class="admin-report-error"
+            role="alert"
+          ></p>
+          <div class="table-wrapper admin-table-wrapper">
+            <div class="admin-table-toolbar">
+              <label class="admin-table-search">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="search" data-table-search placeholder="Cari laporan..." aria-label="Cari laporan transaksi" />
+              </label>
+              <span class="admin-table-hint">Gunakan filter tanggal dan status di atas</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>ID Transaksi</th>
+                  <th>Pelanggan</th>
+                  <th>Produk / Jasa Dipesan</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Tanggal</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-laporan-body">
+                <!-- Render otomatis via js/dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <footer class="admin-footer">
+          &copy; 2026 Shopupedia <span aria-hidden="true">·</span> Panel Admin
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/app.js?v=20261008-cart-hover-1"></script>
+    <script src="js/dashboard.js?v=20261008-dashboard-refresh-2"></script>
+  </body>
+</html>

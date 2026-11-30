@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3eb" />
+    <title>Keranjang - Shopupedia</title>
+    <link rel="stylesheet" href="css/style.css?v=20261008-direct-checkout-2" />
+  </head>
+  <body class="checkout-page">
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand" aria-label="Shopupedia, beranda">
+          <span class="brand-copy">Shopupedia.<small><em>Temukan. Pilih. Percaya</em></small></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk &amp; Jasa</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="keranjang.html" class="btn btn-primary btn-sm cart-link" aria-current="page" aria-label="Keranjang, 0 item">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="9.5" cy="19" r="1" fill="currentColor"/>
+              <circle cx="17" cy="19" r="1" fill="currentColor"/>
+            </svg>
+            <span class="cart-link-label">KERANJANG</span>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </a>
+          <a href="login.html" class="btn btn-sm nav-login">Masuk</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container checkout-main">
+      <header class="checkout-heading cart-page-heading">
+        <p class="eyebrow">Belanja</p>
+        <h1>Keranjang kamu</h1>
+        <p>Review item sebelum lanjut ke halaman checkout.</p>
+      </header>
+
+      <section class="checkout-layout cart-layout">
+        <div class="checkout-panel checkout-form-panel cart-panel" aria-labelledby="cart-page-title">
+          <div class="checkout-panel-heading">
+            <div>
+              <span class="checkout-section-number">01</span>
+              <p class="eyebrow">Ringkasan item</p>
+              <h2 id="cart-page-title">Keranjang belanja</h2>
+            </div>
+          </div>
+          <div id="cart-items-container" aria-live="polite"></div>
+        </div>
+
+        <aside class="checkout-panel checkout-summary cart-summary" aria-labelledby="summary-heading">
+          <span class="checkout-summary-accent" aria-hidden="true"></span>
+          <p class="eyebrow">Total</p>
+          <h2 id="summary-heading">Ringkasan biaya</h2>
+          <div class="summary-line">
+            <span>Subtotal item</span>
+            <strong id="cart-subtotal">Rp 0</strong>
+          </div>
+          <div class="summary-line">
+            <span>Biaya layanan</span>
+            <strong class="summary-free">Gratis</strong>
+          </div>
+          <div class="summary-line voucher-discount-line">
+            <span>Diskon voucher</span>
+            <strong id="voucher-discount">-Rp 0</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total tagihan</span>
+            <strong id="cart-total">Rp 0</strong>
+          </div>
+          <p class="summary-footnote">Periksa kembali item sebelum lanjut ke checkout.</p>
+          <a href="checkout.html" id="btn-submit-order" class="btn btn-primary checkout-submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>Lanjut ke Checkout</span>
+          </a>
+        </aside>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/checkout.js?v=20261008-direct-checkout-2"></script>
+  </body>
+</html>

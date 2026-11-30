@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog Produk & Jasa - Shopupedia</title>
+    <link rel="stylesheet" href="css/style.css?v=20261008-direct-checkout-2" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand" aria-label="Shopupedia, beranda">
+          <span class="brand-copy"
+            >Shopupedia.<small><em>Temukan. Pilih. Percaya</em></small></span
+          >
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html" class="active">Produk & Jasa</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a
+            href="keranjang.html"
+            class="btn btn-outline btn-sm cart-link"
+            aria-label="Keranjang, 0 item"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H6"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="9.5" cy="19" r="1" fill="currentColor" />
+              <circle cx="17" cy="19" r="1" fill="currentColor" />
+            </svg>
+            <span class="cart-link-label">KERANJANG</span
+            ><span id="cart-badge" class="cart-badge">0</span>
+          </a>
+          <a href="login.html" class="btn btn-sm nav-login">Masuk</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KATALOG PRODUK DIGITAL -->
+      <section style="margin-bottom: 4rem">
+        <div class="section-header">
+          <h2>Produk Digital Siap Pakai</h2>
+          <p>
+            Template desain siap edit untuk kebutuhan promosi instan UMKM kamu.
+          </p>
+          <p id="produk-count" class="catalog-count" aria-live="polite"></p>
+        </div>
+        <div id="produk-grid" class="grid">
+          <!-- Render otomatis via js/produk.js -->
+        </div>
+      </section>
+
+      <!-- KATALOG JASA DESAIN -->
+      <section id="jasa-section" style="margin-bottom: 3rem">
+        <div class="section-header">
+          <h2>Jasa Desain Profesional</h2>
+          <p>Desain eksklusif dikerjakan khusus sesuai karakter bisnismu.</p>
+          <p id="jasa-count" class="catalog-count" aria-live="polite"></p>
+        </div>
+        <div id="jasa-grid" class="grid">
+          <!-- Render otomatis via js/produk.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Shopupedia Studio. Desain untuk usaha lokal.</p>
+    </footer>
+
+    <script src="js/app.js?v=20261008-cart-hover-1"></script>
+    <script src="js/produk.js?v=20261008-direct-checkout-1"></script>
+  </body>
+</html>

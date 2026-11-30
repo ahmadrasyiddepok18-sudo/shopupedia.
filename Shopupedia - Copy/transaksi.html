@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bukti Transaksi - Shopupedia</title>
+    <link rel="stylesheet" href="css/style.css?v=20261009-payment-steps-1" />
+    <style>
+      /* HIDE STEPPER: user-requested removal of visual stepper in checkout/payment pages */
+      .checkout-page .checkout-stepper,
+      .payment-page .payment-progress,
+      .invoice-page .payment-progress {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+    </style>
+  </head>
+  <body class="invoice-page">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand" aria-label="Shopupedia, beranda">
+          <span class="brand-copy"
+            >Shopupedia.<small><em>Temukan. Pilih. Percaya</em></small></span
+          >
+        </a>
+        <div class="nav-actions">
+          <a
+            href="keranjang.html"
+            class="btn btn-outline btn-sm cart-link"
+            aria-label="Keranjang, 0 item"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H6"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="9.5" cy="19" r="1" fill="currentColor" />
+              <circle cx="17" cy="19" r="1" fill="currentColor" />
+            </svg>
+            <span class="cart-link-label">KERANJANG</span
+            ><span id="cart-badge" class="cart-badge">0</span>
+          </a>
+          <a href="produk.html" class="btn btn-outline btn-sm"
+            >Katalog Produk</a
+          >
+          <a href="login.html" class="btn btn-sm nav-login">Masuk</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container invoice-main">
+      <div class="payment-progress invoice-progress" aria-label="Tahap pembayaran">
+        <span class="is-complete">Pembayaran</span>
+        <span class="is-current" aria-current="step">Invoice</span>
+      </div>
+      <div
+        id="transaksi-detail-container"
+        class="invoice-container"
+      >
+        <!-- Render otomatis via js/transaksi.js -->
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Shopupedia Studio.</p>
+    </footer>
+
+    <script src="js/app.js?v=20261008-cart-hover-1"></script>
+    <script src="js/transaksi.js?v=20261009-payment-steps-1"></script>
+  </body>
+</html>
